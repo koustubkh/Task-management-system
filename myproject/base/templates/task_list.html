@@ -1,0 +1,74 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="list-container">
+    <div class="list-header animate-fade">
+        <h1 id="title">My Tasks</h1>
+        <div class="header-actions">
+            <form method="GET" class="search-form">
+                <input type="text" name="q" placeholder="Search tasks..." class="search-input">
+            </form>
+            <a href="{% url 'home' %}" id="back_link" class="btn-secondary">
+                <span>+ New Task</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="task-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Task Details</th>
+                    <th>Priority</th>
+                    <th>Hours</th>
+                    <th>Progress</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr class="task-row">
+                    <td class="id-cell">#{{ i.id }}</td>
+                    <td>
+                        <div class="task-info">
+                            <span class="task-title">{{ i.title }}</span>
+                            <span class="task-desc">{{ i.description|truncatechars:40 }}</span>
+                        </div>
+                    </td>
+                    <td><span class="badge badge-{{ i.priority|lower }}">{{ i.priority }}</span></td>
+                    <td>{{ i.estimated_hours }}h</td>
+                    <td>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: {{ i.progress }}%; max-width: 100%;"></div>
+                            <span class="progress-text">{{ i.progress }}%</span>
+                        </div>
+                    </td>
+                    <td class="action-cells">
+                        <a href="{% url 'update_task' i.id %}" class="action-btn edit-link">Edit</a>
+                        <a href="{% url 'delete_task' i.id %}" class="action-btn delete-link">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-state">No tasks found. Start by creating one!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const rows = document.querySelectorAll('.task-row');
+        
+        // Staggered entry for table rows
+        rows.forEach((row, index) => {
+            setTimeout(() => {
+                row.classList.add('row-visible');
+            }, index * 50); // 50ms delay between each row
+        });
+    });
+</script>
+{% endblock %}

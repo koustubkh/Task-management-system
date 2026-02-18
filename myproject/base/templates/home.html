@@ -1,0 +1,52 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="home-container">
+    <div class="top-bar animate-fade">
+        <h2 id="title">Dashboard</h2>
+        <a href="{% url 'task_list' %}" class="task-link">
+            <button id="view_button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                View all Tasks
+            </button>
+        </a>
+    </div>
+
+    <article class="home-card animate-float" id="mainCard">
+        <div class="card-header">
+            <h3>Create New Task</h3>
+            <p>What's on your mind today?</p>
+        </div>
+        
+        <form method="POST" class="form-box">
+            {% csrf_token %}
+            <div class="django-form-wrapper">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" id="submit_button" class="btn-primary">Add Task</button>
+        </form>
+    </article>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const card = document.getElementById('mainCard');
+        
+        // Simple entrance delay for a "floating" effect
+        setTimeout(() => {
+            card.classList.add('is-visible');
+        }, 150);
+        
+        // Add focus effect to Django's auto-generated inputs
+        const inputs = document.querySelectorAll('.django-form-wrapper input, .django-form-wrapper textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('focused');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('focused');
+            });
+        });
+    });
+</script>
+{% endblock %}

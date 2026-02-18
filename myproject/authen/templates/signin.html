@@ -1,0 +1,51 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="login-card animate-hidden" id="loginCard">
+        <div class="auth-header">
+            <h1>Welcome Back</h1>
+            <p>Please enter your details to sign in</p>
+        </div>
+
+        <form method="POST" id="loginForm">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Don't have an account? 
+                <a href="{% url 'signup' %}" class="link-btn">Register</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const card = document.getElementById('loginCard');
+        const form = document.getElementById('loginForm');
+        const btn = document.getElementById('submitBtn');
+
+        // Trigger entrance animation
+        setTimeout(() => {
+            card.classList.add('animate-show');
+        }, 100);
+
+        // Simple button loading effect
+        form.addEventListener('submit', () => {
+            btn.innerText = "Signing in...";
+            btn.style.opacity = "0.7";
+            btn.style.cursor = "not-allowed";
+        });
+    });
+</script>
+{% endblock %}

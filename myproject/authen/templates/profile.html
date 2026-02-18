@@ -1,0 +1,40 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card animate-hidden" id="profileCard">
+        <div class="profile-header">
+            <h1>Profile Page</h1>
+            <div class="avatar-circle">
+                {{ koustubh.first_name|slice:":1" }}{{ koustubh.last_name|slice:":1" }}
+            </div>
+        </div>
+
+        <div class="profile-details">
+            <p class="label">Full Name</p>
+            <p class="value">{{ koustubh.first_name }} {{ koustubh.last_name }}</p>
+            
+            <p class="label">Username</p>
+            <p class="value" style="color: #6366f1;">@{{ koustubh.username }}</p>
+            
+            <p class="label">Email Address</p>
+            <p class="value">{{ koustubh.email }}</p>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'update_profile' %}" class="btn btn-primary">Update Profile</a>
+            <a href="{% url 'update_password' %}" class="btn btn-secondary">Update Password</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const card = document.getElementById('profileCard');
+        // Adding a slight delay for better feel
+        setTimeout(() => {
+            card.classList.add('animate-show');
+        }, 100);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <div class="logo-icon">T</div>
+            <h1>Task<span>Flow</span></h1>
+        </div>
+
+
+        <div class="nav-links" id="nav-menu">
+            {% if user.is_authenticated %}
+                <a href="{% url 'task_list' %}" class="nav-item">Task List</a>
+                <a href="{% url 'profile' %}" class="nav-item">Profile</a>
+                
+                <div class="nav-divider"></div>
+
+                <div class="dropdown">
+                    <span class="nav-item dropdown-trigger">
+                        Settings <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                    <div class="dropdown-content">
+                        <div class="dropdown-menu-box">
+                            <a href="{% url 'update_profile' %}" class="dropdown-link">Update Profile</a>
+                            <a href="{% url 'update_password' %}" class="dropdown-link">Change Password</a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{% url 'signout' %}" class="btn-signout">Signout</a>
+            {% else %}
+                <a href="{% url 'signin' %}" class="nav-item">Signin</a>
+                <a href="{% url 'signup' %}" class="btn-signup">Get Started</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('mobile-toggle');
+        const menu = document.getElementById('nav-menu');
+        const currentPath = window.location.pathname;
+
+        // 1. Mobile Menu Toggle Logic
+        toggle.addEventListener('click', () => {
+            menu.classList.toggle('active');
+            toggle.classList.toggle('open');
+        });
+
+        // 2. Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+                menu.classList.remove('active');
+                toggle.classList.remove('open');
+            }
+        });
+
+        // 3. Auto-highlight active links
+        const allLinks = document.querySelectorAll('.nav-item, .dropdown-link');
+        allLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active-link');
+                
+                // If inside a dropdown, highlight the parent too
+                const dropdownParent = link.closest('.dropdown');
+                if (dropdownParent) {
+                    dropdownParent.querySelector('.dropdown-trigger').classList.add('active-link');
+                }
+            }
+        });
+    });
+</script>

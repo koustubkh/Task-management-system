@@ -1,0 +1,1449 @@
+/* Profile.html */
+
+/* Center the card within the viewport */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 80vh; /* Takes up most of the screen height */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* The Profile Card */
+.profile-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 420px; /* Standard profile card width */
+    text-align: center;
+    border: 1px solid #f1f5f9;
+    
+    /* Animation Initial State */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Header & Avatar Alignment */
+.profile-header h1 {
+    font-size: 1.5rem;
+    color: #1e293b;
+    margin-bottom: 24px;
+}
+
+.avatar-circle {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px; /* Centers the circle and adds bottom spacing */
+    font-size: 2rem;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+}
+
+/* Detail Labels and Values */
+.profile-details {
+    margin-bottom: 30px;
+    text-align: center; /* Ensures text stays centered */
+}
+
+.label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin: 0 0 4px 0;
+}
+
+.value {
+    font-size: 1.1rem;
+    color: #334155;
+    font-weight: 600;
+    margin: 0 0 20px 0; /* Space between different detail pairs */
+}
+
+/* Button Group Alignment */
+.profile-actions {
+    display: flex;
+    flex-direction: column; /* Stack buttons for a cleaner mobile-first look */
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.btn {
+    padding: 14px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.profile-actions .btn-secondary{
+    width: 98%;
+}
+.btn-primary {
+    background-color: #6366f1;
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+}
+
+.btn-secondary {
+    background-color: #f8fafc;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.btn-secondary:hover {
+    background-color: #f1f5f9;
+}
+
+/* Animation trigger */
+.animate-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+/* signin.html */
+
+/* Container styling */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    background: #f0f2f5; /* Light neutral background */
+    font-family: 'Inter', sans-serif;
+}
+
+/* Card Design */
+.login-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+}
+
+/* Animation States */
+.animate-hidden {
+    opacity: 0;
+    transform: scale(0.95) translateY(20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-show {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Header styling */
+.auth-header h1 {
+    margin-bottom: 8px;
+    color: #1a1a1a;
+    font-size: 24px;
+}
+
+.auth-header p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #e1e1e1;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-sizing: border-box; /* Critical for padding */
+}
+
+input:focus {
+    outline: none;
+    border-color: #6e8efb;
+    box-shadow: 0 0 0 4px rgba(110, 142, 251, 0.1);
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: #6e8efb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s;
+}
+
+.btn-submit:hover {
+    background: #5a7be0;
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* Footer / Register Link */
+.auth-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.link-btn {
+    color: #6e8efb;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+.link-btn:hover {
+    text-decoration: underline;
+}
+
+
+/* signup.html */
+
+/* Container & Base Card */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    background: #f8f9fd;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.signup-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+
+/* Card Animation */
+.animate-hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease-out;
+}
+
+.animate-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered Item Animation */
+.stagger-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease-out;
+}
+
+.item-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Layout for Name Fields */
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    font-size: 15px;
+    background: #fafafa;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #6e8efb;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(110, 142, 251, 0.1);
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #6e8efb 0%, #a777e3 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(110, 142, 251, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(110, 142, 251, 0.4);
+}
+
+/* Footer Link */
+.auth-footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #777;
+}
+
+.link-btn {
+    color: #6e8efb;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+    .form-row { flex-direction: column; gap: 0; }
+}
+
+
+/* update_password.html */
+
+/* Auth Container for Password Page */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Password Card Styling */
+.password-card {
+    background: #ffffff;
+    padding: 45px;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    border: 1px solid #f1f5f9;
+    
+    /* Animation state */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.password-card.animate-show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Shield Icon Aesthetic */
+.shield-icon {
+    width: 60px;
+    height: 60px;
+    background: #f0fdf4; /* Light green for safety */
+    color: #16a34a;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 15px rgba(22, 163, 74, 0.1);
+}
+
+.auth-header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.auth-header p {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 35px;
+}
+
+/* Input Group Styling */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 2px solid #f1f5f9;
+    border-radius: 14px;
+    font-size: 15px;
+    color: #1e293b;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* Visual Divider between current and new password */
+.divider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 10px 0 25px 0;
+    position: relative;
+}
+
+/* Error Text Styling */
+.error-text {
+    color: #e11d48;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+    display: none; /* Controlled by JS */
+    animation: fadeIn 0.3s ease;
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: #1e293b; /* Darker tone for security actions */
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: #0f172a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.back-link {
+    display: block;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #64748b;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+
+/* update_password.html */
+
+/* Container & Layout */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    background: #fdfdfd;
+    font-family: 'Inter', sans-serif;
+}
+
+.edit-card {
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 24px;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Slide Animation */
+.animate-hidden {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.animate-show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Header Decor */
+.edit-badge {
+    width: 44px;
+    height: 44px;
+    background: #f0f7ff;
+    color: #007bff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-header h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #111;
+    margin: 0;
+}
+
+.auth-header p {
+    color: #666;
+    margin-top: 5px;
+    margin-bottom: 2rem;
+}
+
+#name-preview { color: #007bff; font-weight: 600; }
+
+/* Form Elements */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.input-group {
+    margin-bottom: 1.25rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+    margin-left: 4px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 16px;
+    background: #f9f9fb;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #007bff;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+}
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 2rem;
+}
+
+.btn-save {
+    flex: 2;
+    padding: 14px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 14px;
+    background: #f1f5f9;
+    color: #475569;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn-save:hover { background: #333; transform: translateY(-1px); }
+.btn-cancel:hover { background: #e2e8f0; }
+
+@media (max-width: 480px) {
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+
+/* delete.html */
+
+/* Container alignment */
+.delete-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* The Warning Card */
+.delete-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(220, 38, 38, 0.08);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    border: 1px solid #fee2e2;
+    
+    /* Animation Initial State */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.delete-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Warning Icon Circle */
+.warning-icon {
+    width: 64px;
+    height: 64px;
+    background: #fff1f2;
+    color: #e11d48;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+#title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0 0 12px 0;
+}
+
+.warning-text {
+    font-size: 1.1rem;
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.warning-text strong {
+    color: #e11d48;
+    font-weight: 700;
+}
+
+.sub-text {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-bottom: 32px;
+}
+
+/* Button Layout */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-delete {
+    padding: 16px;
+    background: #e11d48;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+    background: #be123c;
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25);
+}
+
+.btn-cancel {
+    padding: 16px;
+    background: #f8fafc;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Shake Animation Logic */
+@keyframes softShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+.animate-shake.visible {
+    animation: softShake 0.4s ease-in-out 0.2s; /* Delays slightly after appearing */
+}
+
+
+
+/* home.html */
+
+/* Dashboard Container */
+.home-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Space between header and card */
+}
+
+/* Header Alignment */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+#title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+}
+
+#view_button {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    padding: 10px 18px;
+    border-radius: 12px;
+    color: #475569;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#view_button:hover {
+    background: #f8fafc;
+    border-color: #6366f1;
+    color: #6366f1;
+    transform: translateY(-2px);
+}
+
+/* Home Card Aesthetic */
+.home-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    
+    /* Animation state */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.home-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-header h3 {
+    font-size: 1.4rem;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+}
+
+.card-header p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* Django Form Internal Alignment */
+.django-form-wrapper p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.django-form-wrapper label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 8px;
+    margin-left: 2px;
+}
+
+.django-form-wrapper input, 
+.django-form-wrapper textarea, 
+.django-form-wrapper select {
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #f1f5f9;
+    background: #f8fafc;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.django-form-wrapper input:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* Focus class added by JS */
+.django-form-wrapper p.focused label {
+    color: #6366f1;
+}
+
+/* Submit Button */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+}
+
+
+/* task_list.html */
+
+/* Container & Main Layout */
+.list-container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 40px auto;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Header & Search Bar Alignment */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-input {
+    padding: 12px 20px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    width: 280px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* Button Aesthetic */
+.btn-secondary {
+    background: #6366f1;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+/* Table Wrapper & Glass Effect */
+.table-wrapper {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden; /* Keeps rounded corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f5f9;
+}
+
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.task-table th {
+    background: #f8fafc;
+    padding: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.task-table td {
+    padding: 20px 18px;
+    border-bottom: 1px solid #f8fafc;
+    vertical-align: middle;
+}
+
+/* Row Animation Logic */
+.task-row {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.task-row.row-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.task-row:hover {
+    background: #fcfdfe;
+}
+
+/* Task details text styling */
+.task-title {
+    display: block;
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.task-desc {
+    display: block;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* Progress Bar Aesthetic */
+.progress-container {
+    width: 120px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #6366f1;
+    border-radius: 10px;
+}
+
+.progress-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    margin-top: 6px;
+    display: block;
+}
+
+/* Action Buttons */
+.action-cells {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.action-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.edit-link { background: #eef2ff; color: #4f46e5; }
+.delete-link { background: #fff1f2; color: #e11d48; }
+
+.edit-link:hover { background: #6366f1; color: white; }
+.delete-link:hover { background: #e11d48; color: white; }
+
+/* Empty State */
+.empty-state {
+    padding: 60px !important;
+    text-align: center;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* update_task.html */
+
+/* Container & Background */
+.update-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    width: 100%;
+    min-height: 80vh;
+    box-sizing: border-box;
+}
+
+/* Update Card Aesthetic */
+.update-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    
+    /* Animation Initial State */
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.update-card.is-active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Icon & Header Section */
+.icon-box {
+    width: 54px;
+    height: 54px;
+    background: #eef2ff;
+    color: #6366f1;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0;
+}
+
+.card-header p {
+    color: #64748b;
+    font-size: 1rem;
+    margin-top: 6px;
+    margin-bottom: 32px;
+}
+
+/* Styling Django's {{ form.as_p }} */
+.django-form-wrapper p {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.django-form-wrapper label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+    margin-left: 4px;
+}
+
+.django-form-wrapper input, 
+.django-form-wrapper textarea, 
+.django-form-wrapper select {
+    width: 100%;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border: 2px solid #f1f5f9;
+    border-radius: 14px;
+    font-size: 15px;
+    color: #1e293b;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.django-form-wrapper input:focus, 
+.django-form-wrapper textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* Action Buttons */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.btn-save {
+    flex: 2;
+    padding: 16px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-save:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 16px;
+    background: #f1f5f9;
+    color: #64748b;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.btn-cancel:hover {
+    background: #e2e8f0;
+}
+
+/* Save Button "Pulse" Animation when form is edited */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.pulse-glow {
+    animation: pulse 1.5s infinite;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+
+
+/* Nav.html */
+
+/* --- Root Variables for Consistency --- */
+:root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Navbar Main --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 12px 0;
+    animation: slideDownNav 0.5s ease-out;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Logo Styling --- */
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-icon {
+    background: linear-gradient(135deg, var(--primary), #a855f7);
+    color: white;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 800;
+}
+.nav-logo h1 { font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin: 0; }
+.nav-logo h1 span { color: var(--primary); }
+
+/* --- Navigation Links --- */
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-item {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+.nav-item:hover, .active-link { color: var(--primary); }
+
+.nav-divider { width: 1px; height: 20px; background: #e2e8f0; }
+
+/* --- THE FIX: Dropdown & Hover Bridge --- */
+.dropdown { position: relative; }
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 200px;
+    /* This padding-top is the 'bridge' that keeps the menu open while moving mouse down */
+    padding-top: 15px; 
+    z-index: 1000;
+}
+
+.dropdown-menu-box {
+    background: white;
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: var(--shadow);
+    border: 1px solid #f1f5f9;
+    animation: menuAppear 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dropdown:hover .dropdown-content { display: block; }
+
+.dropdown-link {
+    color: var(--text-muted);
+    padding: 10px 14px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+}
+
+/* main.html */
+/* Global Reset & Aesthetics */
+:root {
+    --primary: #6366f1;
+    --bg-color: #f8fafc;
+    --text-main: #1e293b;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Page Transition for Block Content */
+.main-content {
+    animation: pageEnter 0.6s ease-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+@keyframes pageEnter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Message Toast Styling */
+.message-wrapper {
+    position: fixed;
+    top: 80px; /* Below the nav */
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message-toast {
+    background: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #ef4444; /* Red for errors/messages */
+    min-width: 300px;
+    position: relative;
+    overflow: hidden;
+    animation: toastSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.msg-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.msg-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.hide-toast {
+    animation: toastSlideOut 0.5s forwards;
+}
+
+/* Loader bar that shrinks over 5s */
+.progress-loader {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #ef4444;
+    width: 100%;
+    animation: shrink 5s linear forwards;
+}
+
+/* Keyframes */
+@keyframes toastSlideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toastSlideOut {
+    to { transform: translateX(120%); opacity: 0; }
+}
+
+@keyframes shrink {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+@keyframes pageFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

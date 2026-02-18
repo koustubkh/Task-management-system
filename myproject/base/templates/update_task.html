@@ -1,0 +1,47 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="update-container">
+    <div class="update-card animate-expand" id="updateCard">
+        <div class="card-header">
+            <div class="icon-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </div>
+            <h2 id="title">Update Task</h2>
+            <p>Modify your task details below</p>
+        </div>
+
+        <article class="update-page-content">
+            <form method="POST" class="form-box" id="updateForm">
+                {% csrf_token %}
+                <div class="django-form-wrapper">
+                    {{ form.as_p }}
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" id="submit_button" class="btn-save">Save Changes</button>
+                    <a href="{% url 'task_list' %}" class="btn-cancel">Go Back</a>
+                </div>
+            </form>
+        </article>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const card = document.getElementById('updateCard');
+        const form = document.getElementById('updateForm');
+        const saveBtn = document.getElementById('submit_button');
+
+        // Trigger expansion animation
+        setTimeout(() => {
+            card.classList.add('is-active');
+        }, 50);
+
+        // Highlight save button when changes are made
+        form.addEventListener('input', () => {
+            saveBtn.classList.add('pulse-glow');
+        });
+    });
+</script>
+{% endblock %}

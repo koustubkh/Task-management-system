@@ -1,0 +1,63 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="signup-card animate-hidden" id="signupCard">
+        <div class="auth-header">
+            <h1>Create Account</h1>
+            <p>Join us today! It only takes a minute.</p>
+        </div>
+
+        <form method="POST" id="signupForm">
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="input-group stagger-item">
+                    <input type="text" name="first_name" placeholder="First Name" required>
+                </div>
+                <div class="input-group stagger-item">
+                    <input type="text" name="last_name" placeholder="Last Name" required>
+                </div>
+            </div>
+
+            <div class="input-group stagger-item">
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-group stagger-item">
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+
+            <div class="input-group stagger-item">
+                <input type="password" name="password" placeholder="Create Password" required>
+            </div>
+
+            <button type="submit" class="btn-submit stagger-item" id="submitBtn">Create Account</button>
+        </form>
+
+        <div class="auth-footer stagger-item">
+            <p>Already have an account? 
+                <a href="{% url 'signin' %}" class="link-btn">Login</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const card = document.getElementById('signupCard');
+        const items = document.querySelectorAll('.stagger-item');
+
+        // Show the card first
+        setTimeout(() => {
+            card.classList.add('animate-show');
+            
+            // Stagger the appearance of each input field
+            items.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('item-visible');
+                }, 100 * (index + 1));
+            });
+        }, 100);
+    });
+</script>
+{% endblock %}

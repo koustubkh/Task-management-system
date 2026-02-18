@@ -1,0 +1,64 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="edit-card animate-hidden" id="editCard">
+        <div class="auth-header">
+            <div class="edit-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h1>Edit Settings</h1>
+            <p>Updating profile for <span id="name-preview">@{{ user.username }}</span></p>
+        </div>
+
+        <form method="POST" id="updateForm">
+            {% csrf_token %}
+            
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" value="{{ user.first_name }}" placeholder="First Name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" value="{{ user.last_name }}" placeholder="Last Name" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" value="{{ user.email }}" placeholder="Email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" id="usernameInput" value="{{ user.username }}" placeholder="Username" required>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="btn-save">Save Changes</button>
+                <a href="{% url 'profile' %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const card = document.getElementById('editCard');
+        const usernameInput = document.getElementById('usernameInput');
+        const preview = document.getElementById('name-preview');
+
+        // Entry animation
+        setTimeout(() => {
+            card.classList.add('animate-show');
+        }, 50);
+
+        // Real-time preview update
+        usernameInput.addEventListener('input', (e) => {
+            preview.textContent = e.target.value ? `@${e.target.value}` : '...';
+        });
+    });
+</script>
+{% endblock %}
